@@ -17,11 +17,16 @@ Currently looking for an **internship**.
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+
+## 🎨 UI/UX Design
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat&logo=figma&logoColor=white)
 
+I design web and mobile interfaces in **Figma** before building them: wireframes, high-fidelity screens, components and clickable prototypes.
+
 ## 🚀 Featured Projects
+- **[FitPulse](https://github.com/kavinda-kalum/fitpulse-gym)** – Fitness tracker for workouts, calories, body measurements and Sri Lankan meal plans. Designed in Figma for web and mobile. **[Live demo](https://kavinda-kalum.github.io/fitpulse-gym/)**
+- **[MediBook](https://github.com/kavinda-kalum/medibook)** – Hospital appointment system with online doctor bookings, patient records, prescriptions and appointment notifications. Built with HTML/CSS/JS, Node.js, Express and MongoDB, and designed in Figma.
 - **[AgroLanka](https://github.com/kavinda-kalum/agrolanka)** – MERN crop management system for Sri Lankan farmers, with JWT auth, an admin approval workflow and a farmer/crop dashboard.
-- **[Student Placement Portal](https://github.com/kavinda-kalum/REPO-NAME)** – MERN app with JWT auth, role-based access (Student / Employer / Admin) and resume uploads. Also built in PHP/MySQL.
 - **[Fitness Center Membership System](https://github.com/kavinda-kalum/Group-20)** – Group project.
 
 ## 📫 Contact

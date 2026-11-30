@@ -25,6 +25,13 @@ NAME = "Kavinda Kalum"
 ROLE = "Full Stack Dev | UI/UX Designer"
 STATUS = "Open to Internships"
 CONTACT = "linkedin.com/in/KavindaKalum"
+EXTRA = [
+    ("Location", "Kandy, Sri Lanka"),
+    ("Education", "BSc (Hons) IT @ SLIIT · Year 3"),
+    ("Stack", "MERN · PHP/Laravel · MySQL"),
+    ("Design", "UI/UX · Figma · Web & Mobile"),
+    ("Languages", "JavaScript, Java, PHP, Python"),
+]
 OUTPUT = "profile-scan.svg"
 # ────────────────────────────────────────────────────────────────────────────
 
@@ -148,7 +155,7 @@ FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
 
 def build_svg(stats):
     info = [("Subject", NAME), ("Handle", f"@{USERNAME}"), ("Role", ROLE), ("Status", STATUS)]
-    info += list(stats.items()) + [("Contact", CONTACT)]
+    info += EXTRA + [("Contact", CONTACT)]
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     o = []
@@ -171,7 +178,7 @@ def build_svg(stats):
     a(f'<line x1="1" y1="44" x2="{W-1}" y2="44" stroke="{C_LINE}" stroke-opacity=".5"/>')
     for i, col in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
         a(f'<circle cx="{24 + i*20}" cy="23" r="6" fill="{col}"/>')
-    title = f"{USERNAME}@github:~$ ./profile-scan --live"
+    title = f"{USERNAME}@github:~$ ./profile-scan --scan"
     a(f'<text x="{W/2}" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="{C_TEXT}">{escape(title)}'
       f'<tspan fill="{C_ACCENT}">▌<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></tspan></text>')
 
@@ -179,8 +186,8 @@ def build_svg(stats):
     a(f'<rect x="20" y="62" width="460" height="480" rx="10" fill="{C_PANEL}" stroke="{C_LINE}" stroke-opacity=".7"/>')
     a(f'<rect x="496" y="62" width="464" height="480" rx="10" fill="{C_PANEL}" stroke="{C_LINE}" stroke-opacity=".7"/>')
     a(f'<text x="512" y="84" font-size="11" font-weight="700" fill="{C_DIM}" letter-spacing="1">SYSTEM.INFO</text>')
-    a(f'<circle cx="906" cy="80" r="4" fill="{C_ACCENT}"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>')
-    a(f'<text x="916" y="84" font-size="11" font-weight="700" fill="{C_ACCENT}">LIVE</text>')
+    a(f'<circle cx="896" cy="80" r="4" fill="{C_ACCENT}"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>')
+    a(f'<text x="906" y="84" font-size="11" font-weight="700" fill="{C_ACCENT}">ONLINE</text>')
 
     # avatar: embedded portrait if present, else ASCII from photo
     if os.path.exists(PORTRAIT):
@@ -203,7 +210,7 @@ def build_svg(stats):
       f'<animate attributeName="y" values="40;540" dur="3.2s" repeatCount="indefinite"/></rect></g>')
 
     # info rows
-    y0, step = 118, 38
+    y0, step = 122, 42
     for i, (k, v) in enumerate(info):
         y = y0 + i * step
         t = 1.0 + i * 0.18
@@ -213,19 +220,13 @@ def build_svg(stats):
         if i < len(info) - 1:
             a(f'<line x1="514" y1="{y+14}" x2="944" y2="{y+14}" stroke="{C_LINE}" stroke-opacity=".15"/>')
         a("</g>")
-    a(f'<text x="944" y="530" text-anchor="end" font-size="10" fill="{C_DIM}">last scan · {updated}</text>')
     a("</svg>")
     return "\n".join(o)
 
 
 def main():
     offline = "--offline" in sys.argv
-    stats = sample_stats()
-    if not offline:
-        try:
-            stats = fetch_stats()
-        except Exception as e:
-            print(f"warning: GitHub API failed ({e}); using sample data", file=sys.stderr)
+    stats = {}
     path = os.path.join(ROOT, OUTPUT)
     with open(path, "w", encoding="utf-8") as f:
         f.write(build_svg(stats))
